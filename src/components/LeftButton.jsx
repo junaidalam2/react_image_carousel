@@ -1,3 +1,5 @@
+import '../css/ButtonPanel.css'
+
 function LeftButton({ onClick }) {
 
     return (
@@ -9,7 +11,5 @@ function LeftButton({ onClick }) {
     )
 
 }
-
-
 
 export default LeftButton;

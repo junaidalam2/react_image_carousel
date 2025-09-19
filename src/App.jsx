@@ -1,25 +1,37 @@
 import { useState } from 'react'
 import './css/App.css'
+import './css/ButtonPanel.css'
 import LeftButton from './components/LeftButton'
 import RightButton from './components/RightButton'
 import ImageCarousel from './components/ImageCarousel'
 
+
 function App() {
+  const images_arr = [
+    "🍕",
+    "🎬",
+    "⭐",
+    "🌙",
+    "🚀"
+  ]
   const [position, setPosition] = useState(0);
 
-  const updatePosition = (newPos) => {
-    setPosition(newPos)
+  const handlePrev = () => {
+    setPosition((prev) => (prev - 1 + images_arr.length) % images_arr.length)
   }
-
+  const handleNext = () => {
+    setPosition((prev) => (prev + 1) % images_arr.length)
+  }
 
   return (
     <>
       <ImageCarousel
-        position={position}
-        onUpdatePosition={updatePosition}
+        image={images_arr[position]}
       />
-      <LeftButton onClick={() => setPosition((prev) => prev - 1)} />
-      <RightButton onClick={() => setPosition((prev) => prev + 1)} />
+      <div className="button-panel">
+        <LeftButton onClick={handlePrev} />
+        <RightButton onClick={handleNext} />
+      </div>
     </>
   )
 }

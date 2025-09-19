@@ -1,29 +1,10 @@
-function ImageCarousel({ position, onUpdatePosition }) {
-    const images_arr = [
-        "🍕",
-        "🎬",
-        "⭐",
-        "🌙",
-        "🚀"
-    ]
-
-    if (position < 0) {
-        position = images_arr.length - 1;
-        onUpdatePosition(position);
-    };
-
-    if (position >= images_arr.length) {
-        position = 0;
-        onUpdatePosition(position);
-    };
-
+function ImageCarousel({ image }) {
 
     return (
         <div className="images">
-            <p>{images_arr[position]}</p>
+            <p>{image}</p>
         </div>
     )
-
 }
 
 export default ImageCarousel

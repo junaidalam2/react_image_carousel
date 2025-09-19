@@ -1,3 +1,5 @@
+import '../css/ButtonPanel.css'
+
 function RightButton({ onClick }) {
 
     return (
@@ -9,7 +11,5 @@ function RightButton({ onClick }) {
     )
 
 }
-
-
 
 export default RightButton;
